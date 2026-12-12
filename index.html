@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>The Art — Artist: Aryan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #fdf6ec;
+      --crimson: #800020;
+      --crimson-bright: #b22222;
+      --gold: #d4af37;
+      --gold-soft: #f3e2a9;
+      --gold-deep: #9c7418;
+      --espresso: #1c0d0d;
+      --record-size: min(64vw, 36vh, 320px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--espresso);
+      color: var(--ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      user-select: none;
+    }
+
+    /* Full-Screen Royal Gradient Fallback + Blurred Saree Photo Background */
+    .bg-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(178, 34, 34, 0.42) 0%, transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+        linear-gradient(155deg, #1c0d0d 0%, #4d0718 46%, #800020 74%, #1c0d0d 100%);
+    }
+
+    .bg-photo {
+      position: fixed;
+      inset: -24px;
+      z-index: 1;
+      background-image: url('photo.jpg');
+      background-size: cover;
+      background-position: center 22%;
+      filter: blur(14px) saturate(1.12) brightness(0.82);
+      transform: scale(1.06);
+      transition: background-image 0.5s ease, opacity 0.6s ease;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(28, 13, 13, 0.18) 0%, rgba(28, 13, 13, 0.78) 100%),
+        rgba(28, 13, 13, 0.55);
+      pointer-events: none;
+    }
+
+    /* Floating Golden Dust & Sparkles Canvas */
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Top-Right Subtle Gear/Music Customization Button */
+    .settings-trigger {
+      position: fixed;
+      top: max(14px, var(--safe-top, env(safe-area-inset-top, 14px)));
+      right: max(14px, env(safe-area-inset-right, 14px));
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      background: rgba(28, 13, 13, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 0 10px rgba(212, 175, 55, 0.1);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .settings-trigger:hover,
+    .settings-trigger:active {
+      transform: scale(1.06);
+      border-color: rgba(212, 175, 55, 0.8);
+      background: rgba(128, 0, 32, 0.55);
+    }
+
+    .settings-trigger svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Main Stage Layout */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding:
+        calc(max(20px, var(--safe-top, env(safe-area-inset-top, 20px))) + 8px)
+        20px
+        calc(max(16px, var(--safe-bottom, env(safe-area-inset-bottom, 16px))) + 6px);
+      text-align: center;
+    }
+
+    /* Top Header */
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .main-title {
+      font-family: 'Great Vibes', 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(2.85rem, 11vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #fffaf0 0%, #f5df96 42%, #d4af37 78%, #a67c19 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(28, 13, 13, 0.85)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.28));
+      padding: 0 12px;
+    }
+
+    .artist-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(128, 0, 32, 0.72), rgba(28, 13, 13, 0.84));
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      box-shadow:
+        0 0 18px rgba(212, 175, 55, 0.25),
+        0 4px 14px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(253, 246, 236, 0.22);
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(0.76rem, 3vw, 0.92rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+    }
+
+    .artist-badge::before,
+    .artist-badge::after {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.72em;
+      opacity: 0.9;
+    }
+
+    /* Centerpiece: Vintage Vinyl Gramophone */
+    .gramophone-stage {
+      position: relative;
+      width: var(--record-size);
+      height: var(--record-size);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto;
+    }
+
+    /* Ambient Warm Halo Behind Record */
+    .record-halo {
+      position: absolute;
+      inset: -14%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.26) 0%, rgba(178, 34, 34, 0.16) 46%, transparent 72%);
+      filter: blur(12px);
+      opacity: 0.65;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      pointer-events: none;
+    }
+
+    .gramophone-stage.is-playing .record-halo {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    /* Golden Outer Rim & 3D Platter Shadow */
+    .vinyl-rim {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 5px;
+      background: conic-gradient(
+        from 20deg,
+        #8f6b18 0deg,
+        #f7e7ae 42deg,
+        #d4af37 95deg,
+        #7a5710 155deg,
+        #f5df96 220deg,
+        #b58b24 290deg,
+        #8f6b18 360deg
+      );
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(212, 175, 55, 0.22),
+        inset 0 2px 3px rgba(255, 250, 230, 0.55),
+        inset 0 -3px 6px rgba(28, 13, 13, 0.75);
+    }
+
+    /* Rotating Black Vinyl Disc */
+    .vinyl-disc {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center,
+          #161212 0%,
+          #0a0808 37%,
+          #1e1919 37.6%,
+          #090707 38.4%,
+          #141010 42%,
+          #080606 46%,
+          #1c1717 50%,
+          #090707 54%,
+          #161212 58%,
+          #080606 62%,
+          #1c1717 66%,
+          #0a0808 70%,
+          #161212 74%,
+          #080606 78%,
+          #1b1616 82%,
+          #090707 86%,
+          #171313 90%,
+          #070505 95%,
+          #141010 100%
+        );
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    /* Fine Micro-Grooves Ring Texture */
+    .vinyl-disc::before {
+      content: '';
+      position: absolute;
+      inset: 3.5%;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 1px,
+        transparent 1.5px,
+        transparent 3.5px
+      );
+      pointer-events: none;
+    }
+
+    /* Stationary 3D Specular Light Sheen Overlay */
+    .vinyl-sheen {
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 30deg,
+        transparent 0deg,
+        rgba(253, 246, 236, 0.13) 20deg,
+        rgba(212, 175, 55, 0.08) 34deg,
+        transparent 56deg,
+        transparent 178deg,
+        rgba(253, 246, 236, 0.11) 202deg,
+        rgba(212, 175, 55, 0.07) 216deg,
+        transparent 240deg
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Center Circular Label with Cropped Saree Photo */
+    .vinyl-label {
+      position: relative;
+      z-index: 3;
+      width: 44%;
+      height: 44%;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(145deg, #f5e29e, #d4af37 45%, #8a6412 100%);
+      box-shadow:
+        0 0 0 3px #160c0c,
+        0 0 0 4.5px rgba(212, 175, 55, 0.45),
+        0 6px 16px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .vinyl-label img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 50%;
+      display: block;
+      border: 1.5px solid rgba(28, 13, 13, 0.7);
+    }
+
+    /* Brass Spindle Pin */
+    .spindle-pin {
+      position: absolute;
+      z-index: 6;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff7d6 0%, #d4af37 52%, #5c3f08 100%);
+      border: 1.5px solid #1c0d0d;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    /* Golden Metallic Gramophone Tonearm (Top-Right Corner) */
+    .tonearm-assembly {
+      position: absolute;
+      top: -10%;
+      right: -11%;
+      width: 46%;
+      height: 76%;
+      z-index: 12;
+      pointer-events: none;
+      transform-origin: 73% 15%;
+      transform: rotate(-16deg);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    .gramophone-stage.is-playing .tonearm-assembly {
+      transform: rotate(15deg);
+    }
+
+    .tonearm-assembly svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Controls Section */
+    .controls-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    /* Mini Equalizer + Now Playing Pill */
+    .track-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(28, 13, 13, 0.62);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.9rem;
+      color: var(--gold-soft);
+      max-width: 100%;
+    }
+
+    .track-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold);
+      transition: height 0.2s ease;
+    }
+
+    .is-playing .eq-bars span:nth-child(1) { animation: eqBounce 0.75s ease-in-out infinite alternate; }
+    .is-playing .eq-bars span:nth-child(2) { animation: eqBounce 0.55s ease-in-out 0.18s infinite alternate; }
+    .is-playing .eq-bars span:nth-child(3) { animation: eqBounce 0.85s ease-in-out 0.35s infinite alternate; }
+    .is-playing .eq-bars span:nth-child(4) { animation: eqBounce 0.62s ease-in-out 0.1s infinite alternate; }
+
+    @keyframes eqBounce {
+      0% { height: 3px; opacity: 0.65; }
+      100% { height: 12px; opacity: 1; }
+    }
+
+    /* Glowing Gold & Crimson Play/Pause Button */
+    .play-btn {
+      position: relative;
+      min-height: 52px;
+      padding: 13px 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, var(--crimson-bright) 0%, var(--crimson) 55%, #4a0012 100%);
+      color: var(--ivory);
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(0.95rem, 3.6vw, 1.08rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow:
+        0 8px 26px rgba(128, 0, 32, 0.65),
+        0 0 22px rgba(212, 175, 55, 0.34),
+        inset 0 1.5px 2px rgba(253, 246, 236, 0.35),
+        inset 0 -3px 8px rgba(28, 13, 13, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.25s ease;
+    }
+
+    .play-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 10px 30px rgba(178, 34, 34, 0.72),
+        0 0 28px rgba(212, 175, 55, 0.52),
+        inset 0 1.5px 2px rgba(253, 246, 236, 0.45);
+    }
+
+    .play-btn:active {
+      transform: scale(0.97);
+    }
+
+    .play-btn.playing {
+      animation: goldPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes goldPulse {
+      0%, 100% {
+        box-shadow:
+          0 8px 26px rgba(128, 0, 32, 0.68),
+          0 0 20px rgba(212, 175, 55, 0.36),
+          inset 0 1.5px 2px rgba(253, 246, 236, 0.35);
+      }
+      50% {
+        box-shadow:
+          0 10px 32px rgba(178, 34, 34, 0.8),
+          0 0 34px rgba(212, 175, 55, 0.64),
+          inset 0 1.5px 2px rgba(253, 246, 236, 0.45);
+      }
+    }
+
+    .play-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      color: var(--gold-soft);
+    }
+
+    /* Subtle Footer Signature */
+    .footer-credit {
+      font-size: clamp(0.84rem, 3vw, 0.96rem);
+      color: rgba(253, 246, 236, 0.78);
+      letter-spacing: 0.08em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      padding-bottom: 2px;
+    }
+
+    .footer-credit strong {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    /* Sleek Customization Popover Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(14, 6, 6, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-card {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(44, 14, 18, 0.96), rgba(28, 13, 13, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.16);
+      padding: 22px 20px 18px;
+      text-align: left;
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.25s ease;
+    }
+
+    .drawer-backdrop.open .drawer-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .drawer-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 1rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.06em;
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(253, 246, 236, 0.06);
+      color: var(--ivory);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(128, 0, 32, 0.28);
+      color: var(--ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .drawer-btn:hover {
+      background: rgba(128, 0, 32, 0.5);
+      border-color: var(--gold);
+    }
+
+    .drawer-btn.secondary {
+      background: rgba(253, 246, 236, 0.05);
+      border-color: rgba(212, 175, 55, 0.2);
+      font-size: 0.94rem;
+      color: var(--gold-soft);
+    }
+
+    .volume-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 4px 0;
+      font-size: 0.92rem;
+      color: var(--gold-soft);
+    }
+
+    .volume-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Layered Blurred Saree Background + Warm Royal Gradient Fallback -->
+  <div class="bg-fallback"></div>
+  <div class="bg-photo" id="bg-photo"></div>
+  <div class="bg-vignette"></div>
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Top-Right Customization Gear/Music Button -->
+  <button
+    class="settings-trigger"
+    id="settings-btn"
+    type="button"
+    aria-label="Customize Audio or Photo"
+    title="Custom Audio & Photo"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <main class="app-shell" id="app-shell">
+    <!-- 2. Top Header -->
+    <header class="hero-header">
+      <h1 class="main-title">The Art</h1>
+      <div class="artist-badge">Artist: Aryan</div>
+    </header>
+
+    <!-- 3. Centerpiece: Rotating Vintage Vinyl Record & Tonearm -->
+    <section class="gramophone-stage" id="gramophone-stage" aria-label="Vintage Gramophone Record Player">
+      <div class="record-halo"></div>
+
+      <div class="vinyl-rim">
+        <div class="vinyl-disc" id="vinyl-disc">
+          <div class="vinyl-label">
+            <img id="record-photo" src="photo.jpg" alt="The Art by Aryan" />
+          </div>
+          <div class="spindle-pin"></div>
+        </div>
+        <div class="vinyl-sheen"></div>
+      </div>
+
+      <!-- Golden Metallic Gramophone Tonearm -->
+      <div class="tonearm-assembly" id="tonearm">
+        <svg viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff4c4" />
+              <stop offset="35%" stop-color="#d4af37" />
+              <stop offset="70%" stop-color="#9e7619" />
+              <stop offset="100%" stop-color="#f0d780" />
+            </linearGradient>
+            <radialGradient id="pivotCap" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fff8dc" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#5c3e08" />
+            </radialGradient>
+            <linearGradient id="crimsonShell" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#b22222" />
+              <stop offset="100%" stop-color="#540014" />
+            </linearGradient>
+          </defs>
+
+          <!-- Brass Pivot Base -->
+          <circle cx="102" cy="34" r="22" fill="#1c0d0d" stroke="url(#goldMetal)" stroke-width="3.5" />
+          <circle cx="102" cy="34" r="14" fill="url(#pivotCap)" />
+          <circle cx="102" cy="34" r="4.5" fill="#1c0d0d" />
+
+          <!-- Rear Counterweight -->
+          <rect x="94" y="6" width="16" height="14" rx="3" fill="url(#goldMetal)" stroke="#1c0d0d" stroke-width="1.2" />
+
+          <!-- S-Curved Metallic Tonearm Tube -->
+          <path
+            d="M 102 34 C 102 74, 96 105, 72 135 C 55 156, 48 168, 44 180"
+            fill="none"
+            stroke="#1c0d0d"
+            stroke-width="10"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 102 34 C 102 74, 96 105, 72 135 C 55 156, 48 168, 44 180"
+            fill="none"
+            stroke="url(#goldMetal)"
+            stroke-width="6.8"
+            stroke-linecap="round"
+          />
+
+          <!-- Headshell & Cartridge -->
+          <g transform="translate(42, 182) rotate(22)">
+            <rect x="-8" y="-4" width="16" height="24" rx="4" fill="url(#crimsonShell)" stroke="url(#goldMetal)" stroke-width="1.8" />
+            <!-- Finger Lift -->
+            <path d="M 8 6 Q 17 8 15 15" fill="none" stroke="url(#goldMetal)" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Diamond Stylus Tip -->
+            <polygon points="-2,20 2,20 0,27" fill="#fff7d6" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. Music & Audio Controls -->
+    <section class="controls-area" id="controls-area">
+      <div class="track-pill" id="track-pill">
+        <div class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="track-name" id="track-name">Bansuri &amp; Acoustic Serenade</span>
+      </div>
+
+      <button class="play-btn" id="play-btn" type="button" aria-pressed="false">
+        <span class="play-icon-wrap" id="play-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+        </span>
+        <span id="play-label">Play Melody ❤️</span>
+      </button>
+    </section>
+
+    <!-- 5. Footer Signature -->
+    <footer class="footer-credit">
+      Crafted with ❤️ by <strong>Aryan</strong>
+    </footer>
+  </main>
+
+  <!-- Subtle Customization Modal -->
+  <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <span class="drawer-title" id="drawer-title">Vintage Studio</span>
+        <button class="drawer-close" id="drawer-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-actions">
+        <button class="drawer-btn" id="pick-audio-btn" type="button">
+          <span>🎵</span>
+          <span>Pick Custom MP3 / Audio</span>
+        </button>
+        <button class="drawer-btn" id="pick-photo-btn" type="button">
+          <span>🖼️</span>
+          <span>Swap Saree Photo Live</span>
+        </button>
+        <button class="drawer-btn secondary" id="reset-audio-btn" type="button">
+          <span>✨</span>
+          <span>Use Built-in Bansuri Melody</span>
+        </button>
+        <button class="drawer-btn secondary" id="reset-photo-btn" type="button">
+          <span>↺</span>
+          <span>Restore Default Photo</span>
+        </button>
+        <div class="volume-row">
+          <span>🔊</span>
+          <input id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.82" aria-label="Volume" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input class="hidden-input" id="audio-file-input" type="file" accept="audio/*" />
+  <input class="hidden-input" id="photo-file-input" type="file" accept="image/*" />
+  <audio id="custom-audio" preload="auto" loop></audio>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. Floating Golden Dust & Sparkle Particle System
+      --------------------------------------------------------- */
+      const canvas = document.getElementById('sparkle-canvas');
+      const ctx = canvas.getContext('2d');
+      let sparkles = [];
+      let isPlaying = false;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createSparkle(randomY = false) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : h + 12,
+          r: 0.9 + Math.random() * 2.4,
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: -(0.18 + Math.random() * 0.45),
+          alpha: 0.2 + Math.random() * 0.65,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.015 + Math.random() * 0.03
+        };
+      }
+
+      function initSparkles() {
+        const count = Math.min(54, Math.max(26, Math.floor(window.innerWidth / 12)));
+        sparkles = Array.from({ length: count }, () => createSparkle(true));
+      }
+
+      function drawSparkles() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        const speedBoost = isPlaying ? 1.45 : 1.0;
+
+        for (let i = 0; i < sparkles.length; i++) {
+          const p = sparkles[i];
+          p.x += p.vx * speedBoost;
+          p.y += p.vy * speedBoost;
+          p.phase += p.twinkleSpeed * speedBoost;
+
+          if (p.y < -15 || p.x < -15 || p.x > window.innerWidth + 15) {
+            sparkles[i] = createSparkle(false);
+            continue;
+          }
+
+          const pulse = 0.55 + 0.45 * Math.sin(p.phase);
+          const a = p.alpha * pulse * (isPlaying ? 1.15 : 0.85);
+
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+          grad.addColorStop(0, `rgba(255, 246, 210, ${Math.min(1, a)})`);
+          grad.addColorStop(0.45, `rgba(212, 175, 55, ${a * 0.65})`);
+          grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(drawSparkles);
+      }
+
+      resizeCanvas();
+      initSparkles();
+      drawSparkles();
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initSparkles();
+      });
+
+      /* ---------------------------------------------------------
+         2. Smooth Physics-Based Vinyl Rotation
+      --------------------------------------------------------- */
+      const vinylDisc = document.getElementById('vinyl-disc');
+      const stageEl = document.getElementById('gramophone-stage');
+      const controlsEl = document.getElementById('controls-area');
+      let vinylAngle = 0;
+      let angularVelocity = 0; // degrees per frame (~60fps)
+      const TARGET_SPEED = 0.45; // smooth ~13.3 sec per revolution
+
+      function animateVinyl() {
+        const target = isPlaying ? TARGET_SPEED : 0;
+        angularVelocity += (target - angularVelocity) * 0.045;
+        if (Math.abs(angularVelocity) > 0.0005) {
+          vinylAngle = (vinylAngle + angularVelocity) % 360;
+          vinylDisc.style.transform = `rotate(${vinylAngle.toFixed(3)}deg)`;
+        }
+        requestAnimationFrame(animateVinyl);
+      }
+      animateVinyl();
+
+      /* ---------------------------------------------------------
+         3. Soulful Bollywood Romantic Melody Synthesizer
+            (Web Audio API — Bansuri Lead + Acoustic Guitar/Piano)
+      --------------------------------------------------------- */
+      let audioCtx = null;
+      let masterGain = null;
+      let reverbNode = null;
+      let noiseBuffer = null;
+      let melodyTimer = null;
+      let stepIndex = 0;
+      let activeVolume = 0.82;
+
+      // D Major / Raag Yaman-Pahadi Frequencies (Hz)
+      const NOTE = {
+        D3: 146.83, E3: 164.81, Fs3: 185.00, G3: 196.00, A3: 220.00, B3: 246.94, Cs4: 277.18,
+        D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, B4: 493.88,
+        Cs5: 554.37, D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99, A5: 880.00
+      };
+
+      // Romantic 16-bar lyrical composition (each step = 0.44s ~ 68 BPM 8th-feel)
+      const MELODY_SEQUENCE = [
+        // Phrase 1: Gentle yearning rise (Dmaj9 -> Bm7)
+        { f: NOTE.A4, dur: 0.88, slide: false, chord: [NOTE.D3, NOTE.A3, NOTE.Fs4] },
+        { f: null, dur: 0.44 },
+        { f: NOTE.B4, dur: 0.44, slide: true },
+        { f: NOTE.Cs5, dur: 0.44, slide: true },
+        { f: NOTE.D5, dur: 1.32, slide: true, chord: [NOTE.B3, NOTE.Fs4, NOTE.A4] },
+        { f: NOTE.Cs5, dur: 0.44, slide: true },
+        { f: NOTE.B4, dur: 0.88, slide: true },
+
+        // Phrase 2: Expressive Shreya-style descent (Gmaj7 -> A6)
+        { f: NOTE.A4, dur: 0.88, slide: true, chord: [NOTE.G3, NOTE.D4, NOTE.Fs4] },
+        { f: NOTE.G4, dur: 0.44, slide: true },
+        { f: NOTE.Fs4, dur: 0.88, slide: true },
+        { f: NOTE.E4, dur: 0.44, slide: true, chord: [NOTE.A3, NOTE.Cs4, NOTE.E4] },
+        { f: NOTE.Fs4, dur: 0.88, slide: true },
+        { f: null, dur: 0.44 },
+
+        // Phrase 3: Soaring emotional chorus peak (Dmaj9 -> F#m7)
+        { f: NOTE.Fs4, dur: 0.44, slide: false, chord: [NOTE.D3, NOTE.A3, NOTE.E4] },
+        { f: NOTE.A4, dur: 0.44, slide: true },
+        { f: NOTE.D5, dur: 0.88, slide: true },
+        { f: NOTE.Fs5, dur: 1.32, slide: true, chord: [NOTE.Fs3, NOTE.Cs4, NOTE.A4] },
+        { f: NOTE.E5, dur: 0.44, slide: true },
+        { f: NOTE.D5, dur: 0.88, slide: true },
+
+        // Phrase 4: Tender romantic resolution (Gmaj7 -> A7sus4 -> Dmaj9)
+        { f: NOTE.B4, dur: 0.88, slide: true, chord: [NOTE.G3, NOTE.B3, NOTE.D4] },
+        { f: NOTE.Cs5, dur: 0.44, slide: true },
+        { f: NOTE.D5, dur: 0.44, slide: true },
+        { f: NOTE.A4, dur: 1.32, slide: true, chord: [NOTE.A3, NOTE.D4, NOTE.E4] },
+        { f: NOTE.G4, dur: 0.44, slide: true },
+        { f: NOTE.Fs4, dur: 0.88, slide: true },
+        { f: NOTE.E4, dur: 0.88, slide: true, chord: [NOTE.A3, NOTE.Cs4, NOTE.G4] },
+        { f: NOTE.D4, dur: 1.76, slide: true, chord: [NOTE.D3, NOTE.A3, NOTE.Fs4] },
+        { f: null, dur: 0.66 }
+      ];
+
+      let lastBansuriFreq = NOTE.A4;
+
+      function buildWarmReverb(context) {
+        const rate = context.sampleRate;
+        const length = Math.floor(rate * 2.5);
+        const impulse = context.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) {
+            const decay = Math.pow(1 - i / length, 2.8);
+            data[i] = (Math.random() * 2 - 1) * decay * 0.45;
+          }
+        }
+        const convolver = context.createConvolver();
+        convolver.buffer = impulse;
+        return convolver;
+      }
+
+      function buildNoiseBuffer(context) {
+        const rate = context.sampleRate;
+        const len = Math.floor(rate * 2);
+        const buf = context.createBuffer(1, len, rate);
+        const out = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.099046;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          out[i] = (b0 + b1 + b2 + white * 0.1848) * 0.04;
+        }
+        return buf;
+      }
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = activeVolume;
+
+          const dryGain = audioCtx.createGain();
+          dryGain.gain.value = 0.72;
+
+          const wetGain = audioCtx.createGain();
+          wetGain.gain.value = 0.42;
+
+          reverbNode = buildWarmReverb(audioCtx);
+          noiseBuffer = buildNoiseBuffer(audioCtx);
+
+          dryGain.connect(masterGain);
+          reverbNode.connect(wetGain);
+          wetGain.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+
+          masterGain._dry = dryGain;
+          masterGain._wet = reverbNode;
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function triggerAcousticChord(notes, when) {
+        if (!notes || !audioCtx) return;
+        notes.forEach((freq, idx) => {
+          const t = when + idx * 0.065; // gentle guitar/harp arpeggio roll
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc1.type = 'triangle';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, t);
+          osc2.frequency.setValueAtTime(freq * 2, t); // warm octave shimmer
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1450, t);
+          filter.frequency.exponentialRampToValueAtTime(340, t + 1.4);
+
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.085, t + 0.035);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + 1.85);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain._dry);
+          gain.connect(masterGain._wet);
+
+          osc1.start(t);
+          osc2.start(t);
+          osc1.stop(t + 1.95);
+          osc2.stop(t + 1.95);
+        });
+      }
+
+      function triggerBansuriNote(freq, dur, slide, when) {
+        if (!freq || !audioCtx) return;
+        const t = when;
+
+        // Primary bamboo flute body (warm sine + subtle 2nd harmonic triangle)
+        const leadOsc = audioCtx.createOscillator();
+        const harmonicOsc = audioCtx.createOscillator();
+        const leadGain = audioCtx.createGain();
+        const harmonicGain = audioCtx.createGain();
+        const voiceFilter = audioCtx.createBiquadFilter();
+
+        leadOsc.type = 'sine';
+        harmonicOsc.type = 'triangle';
+
+        const startFreq = slide ? lastBansuriFreq : freq;
+        leadOsc.frequency.setValueAtTime(startFreq, t);
+        harmonicOsc.frequency.setValueAtTime(startFreq * 2, t);
+
+        if (slide && startFreq !== freq) {
+          leadOsc.frequency.exponentialRampToValueAtTime(freq, t + 0.13);
+          harmonicOsc.frequency.exponentialRampToValueAtTime(freq * 2, t + 0.13);
+        }
+        lastBansuriFreq = freq;
+
+        // Subtle delayed vibrato for soulful expression
+        const vibOsc = audioCtx.createOscillator();
+        const vibGain = audioCtx.createGain();
+        vibOsc.frequency.setValueAtTime(5.1, t);
+        vibGain.gain.setValueAtTime(0.01, t);
+        vibGain.gain.linearRampToValueAtTime(4.2, t + Math.min(0.35, dur * 0.45));
+        vibOsc.connect(vibGain);
+        vibGain.connect(leadOsc.frequency);
+
+        // Soft breath air texture
+        const breathSrc = audioCtx.createBufferSource();
+        breathSrc.buffer = noiseBuffer;
+        breathSrc.loop = true;
+        const breathFilter = audioCtx.createBiquadFilter();
+        breathFilter.type = 'bandpass';
+        breathFilter.frequency.setValueAtTime(freq * 1.5, t);
+        breathFilter.Q.value = 3.2;
+        const breathGain = audioCtx.createGain();
+        breathGain.gain.setValueAtTime(0.0001, t);
+        breathGain.gain.linearRampToValueAtTime(0.045, t + 0.08);
+        breathGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+        voiceFilter.type = 'lowpass';
+        voiceFilter.frequency.setValueAtTime(2200, t);
+
+        leadGain.gain.setValueAtTime(0.0001, t);
+        leadGain.gain.linearRampToValueAtTime(0.22, t + 0.11);
+        leadGain.gain.setValueAtTime(0.2, t + Math.max(0.12, dur - 0.14));
+        leadGain.gain.exponentialRampToValueAtTime(0.0008, t + dur + 0.08);
+
+        harmonicGain.gain.setValueAtTime(0.032, t);
+
+        leadOsc.connect(voiceFilter);
+        harmonicOsc.connect(harmonicGain);
+        harmonicGain.connect(voiceFilter);
+        voiceFilter.connect(leadGain);
+
+        leadGain.connect(masterGain._dry);
+        leadGain.connect(masterGain._wet);
+
+        breathSrc.connect(breathFilter);
+        breathFilter.connect(breathGain);
+        breathGain.connect(masterGain._dry);
+        breathGain.connect(masterGain._wet);
+
+        leadOsc.start(t);
+        harmonicOsc.start(t);
+        vibOsc.start(t);
+        breathSrc.start(t);
+
+        const stopTime = t + dur + 0.14;
+        leadOsc.stop(stopTime);
+        harmonicOsc.stop(stopTime);
+        vibOsc.stop(stopTime);
+        breathSrc.stop(stopTime);
+      }
+
+      function scheduleNextMelodyStep() {
+        if (!isPlaying || useCustomAudio) return;
+        const step = MELODY_SEQUENCE[stepIndex];
+        const now = audioCtx.currentTime + 0.04;
+
+        if (step.chord) {
+          triggerAcousticChord(step.chord, now);
+        }
+        if (step.f) {
+          triggerBansuriNote(step.f, step.dur, step.slide, now);
+        }
+
+        stepIndex = (stepIndex + 1) % MELODY_SEQUENCE.length;
+        melodyTimer = window.setTimeout(scheduleNextMelodyStep, step.dur * 1000);
+      }
+
+      function startBuiltInMelody() {
+        ensureAudioContext();
+        window.clearTimeout(melodyTimer);
+        scheduleNextMelodyStep();
+      }
+
+      function stopBuiltInMelody() {
+        window.clearTimeout(melodyTimer);
+        melodyTimer = null;
+      }
+
+      /* ---------------------------------------------------------
+         4. Player Controls & Custom Audio/Photo Handlers
+      --------------------------------------------------------- */
+      const playBtn = document.getElementById('play-btn');
+      const playLabel = document.getElementById('play-label');
+      const playIconWrap = document.getElementById('play-icon-wrap');
+      const trackNameEl = document.getElementById('track-name');
+      const customAudioEl = document.getElementById('custom-audio');
+      const bgPhotoEl = document.getElementById('bg-photo');
+      const recordPhotoEl = document.getElementById('record-photo');
+
+      let useCustomAudio = false;
+      let customAudioUrl = null;
+      let customPhotoUrl = null;
+
+      const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M8 5.14v14l11-7-11-7z"/></svg>';
+      const PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+
+      function updateUIState() {
+        stageEl.classList.toggle('is-playing', isPlaying);
+        controlsEl.classList.toggle('is-playing', isPlaying);
+        playBtn.classList.toggle('playing', isPlaying);
+        playBtn.setAttribute('aria-pressed', String(isPlaying));
+        playLabel.textContent = isPlaying ? 'Pause Melody ❤️' : 'Play Melody ❤️';
+        playIconWrap.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
+      }
+
+      function startPlayback() {
+        isPlaying = true;
+        updateUIState();
+        if (useCustomAudio && customAudioEl.src) {
+          customAudioEl.volume = activeVolume;
+          customAudioEl.play().catch(() => {
+            isPlaying = false;
+            updateUIState();
+          });
+        } else {
+          startBuiltInMelody();
+        }
+      }
+
+      function pausePlayback() {
+        isPlaying = false;
+        updateUIState();
+        stopBuiltInMelody();
+        if (!customAudioEl.paused) {
+          customAudioEl.pause();
+        }
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          pausePlayback();
+        } else {
+          startPlayback();
+        }
+      });
+
+      /* Customization Drawer */
+      const settingsBtn = document.getElementById('settings-btn');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+      const pickAudioBtn = document.getElementById('pick-audio-btn');
+      const pickPhotoBtn = document.getElementById('pick-photo-btn');
+      const resetAudioBtn = document.getElementById('reset-audio-btn');
+      const resetPhotoBtn = document.getElementById('reset-photo-btn');
+      const audioInput = document.getElementById('audio-file-input');
+      const photoInput = document.getElementById('photo-file-input');
+      const volumeSlider = document.getElementById('volume-slider');
+
+      function openDrawer() {
+        drawerBackdrop.classList.add('open');
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('open');
+      }
+
+      settingsBtn.addEventListener('click', openDrawer);
+      drawerClose.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeDrawer();
+      });
+
+      pickAudioBtn.addEventListener('click', () => audioInput.click());
+      pickPhotoBtn.addEventListener('click', () => photoInput.click());
+
+      audioInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+        customAudioUrl = URL.createObjectURL(file);
+        customAudioEl.src = customAudioUrl;
+        useCustomAudio = true;
+        trackNameEl.textContent = file.name.replace(/\.[^/.]+$/, '');
+        stopBuiltInMelody();
+        closeDrawer();
+        startPlayback();
+        audioInput.value = '';
+      });
+
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (customPhotoUrl) URL.revokeObjectURL(customPhotoUrl);
+        customPhotoUrl = URL.createObjectURL(file);
+        bgPhotoEl.style.backgroundImage = `url('${customPhotoUrl}')`;
+        recordPhotoEl.src = customPhotoUrl;
+        closeDrawer();
+        photoInput.value = '';
+      });
+
+      resetAudioBtn.addEventListener('click', () => {
+        useCustomAudio = false;
+        customAudioEl.pause();
+        trackNameEl.textContent = 'Bansuri & Acoustic Serenade';
+        stepIndex = 0;
+        closeDrawer();
+        if (isPlaying) {
+          startBuiltInMelody();
+        }
+      });
+
+      resetPhotoBtn.addEventListener('click', () => {
+        if (customPhotoUrl) {
+          URL.revokeObjectURL(customPhotoUrl);
+          customPhotoUrl = null;
+        }
+        bgPhotoEl.style.backgroundImage = "url('photo.jpg')";
+        recordPhotoEl.src = 'photo.jpg';
+        closeDrawer();
+      });
+
+      volumeSlider.addEventListener('input', (e) => {
+        activeVolume = parseFloat(e.target.value);
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(activeVolume, audioCtx.currentTime, 0.04);
+        }
+        customAudioEl.volume = activeVolume;
+      });
+    })();
+  </script>
+</body>
+</html>
